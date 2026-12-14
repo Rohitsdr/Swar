@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0b0d;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-code {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom Ultra-Thin Gen-Z Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+/* Range Input Sleek Styling */
+input[type='range'].swar-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].swar-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  width: 12px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].swar-range:hover::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+/* Lyric Typography Modes */
+.font-lyric-sans {
+  font-family: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
+}
+
+.font-lyric-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-lyric-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.font-lyric-brush {
+  font-family: 'Caveat', cursive;
+}
+
+/* Full-bleed breathing / subtle Ken Burns background motion */
+@keyframes vibe-breathe {
+  0% {
+    transform: scale(1.04) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.13) translate3d(-1.5%, -1.2%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0%, 0%, 0);
+  }
+}
+
+.animate-vibe-breathe {
+  animation: vibe-breathe 18s ease-in-out infinite;
+}
+
+/* GPU-accelerated slow radial ambient drift */
+@keyframes ambient-orbit-a {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, -4%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+}
+
+@keyframes ambient-orbit-b {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-5%, 5%, 0) scale(0.96);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1.06);
+  }
+}
+
+.animate-ambient-a {
+  will-change: transform;
+  animation: ambient-orbit-a 22s ease-in-out infinite;
+}
+
+.animate-ambient-b {
+  will-change: transform;
+  animation: ambient-orbit-b 26s ease-in-out infinite;
+}
+
+/* Tactile Analog Film Grain Overlay */
+.vibe-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+}
